@@ -1,0 +1,50 @@
+﻿@model IEnumerable<ModernRecrut.MVC.ViewModels.DocumentViewModel>
+
+@{
+    ViewData["Title"] = "Mes documents";
+}
+
+<h2>Mes documents</h2>
+
+<p>
+    <a asp-controller="Documents"
+       asp-action="Ajouter"
+       class="btn btn-primary">
+        Ajouter un document
+    </a>
+</p>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Aucun document disponible.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nom du fichier</th>
+                <th>Type de document</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var document in Model)
+            {
+                <tr>
+                    <td>@document.NomFichier</td>
+                    <td>@document.TypeDocument</td>
+                    <td>
+                        <a href="@document.UrlDocument"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-info">
+                            Consulter / Télécharger
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

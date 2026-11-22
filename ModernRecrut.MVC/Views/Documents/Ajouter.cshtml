@@ -1,0 +1,52 @@
+﻿@model ModernRecrut.MVC.ViewModels.DocumentUploadViewModel
+
+@{
+    ViewData["Title"] = "Ajouter un document";
+}
+
+<h2>Ajouter un document</h2>
+
+<form asp-controller="Documents"
+      asp-action="Ajouter"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label asp-for="Document" class="form-label">
+            Sélectionner un document
+        </label>
+
+        <input asp-for="Document"
+               type="file"
+               class="form-control"
+               accept=".pdf,.doc,.docx" />
+
+        <span asp-validation-for="Document"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TypeDocument" class="form-label">
+            Type de document
+        </label>
+
+        <select asp-for="TypeDocument" class="form-select">
+            <option value="">-- Sélectionner un type --</option>
+            <option value="CV">CV</option>
+            <option value="Lettre de motivation">Lettre de motivation</option>
+            <option value="Diplômes">Diplômes</option>
+        </select>
+
+        <span asp-validation-for="TypeDocument"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Enregistrer
+    </button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
