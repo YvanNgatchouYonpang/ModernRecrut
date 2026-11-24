@@ -1,9 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ModernRecrut.MVC.Data;
 using ModernRecrut.MVC.Interfaces;
+using ModernRecrut.MVC.Models;
+using ModernRecrut.MVC.Services;
 using ModernRecrut.MVC.ViewModels;
 using System.Security.Claims;
-
+using Microsoft.EntityFrameworkCore;
 
 namespace ModernRecrut.MVC.Controllers
 {
@@ -11,10 +14,14 @@ namespace ModernRecrut.MVC.Controllers
     {
 
         private readonly IDocumentsService _documentsService;
+        private readonly ApplicationDbContext _context;
 
-        public DocumentsController(IDocumentsService documentsService)
+        public DocumentsController(
+            IDocumentsService documentsService,
+            ApplicationDbContext context)
         {
             _documentsService = documentsService;
+            _context = context;
         }
 
 
@@ -23,28 +30,24 @@ namespace ModernRecrut.MVC.Controllers
         [Authorize(Roles = "Candidat,Admin")]
         public async Task<IActionResult> Index()
         {
-            string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var idUtilisateur =
+                User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            if (string.IsNullOrEmpty(userId))
-            {
-                return Challenge();
-            }
+            if (string.IsNullOrEmpty(idUtilisateur))
+                return Unauthorized();
 
-            List<string> nomsFichiers =
-                await _documentsService.ObtenirDocumentsAsync(userId);
-
-            var documents = new List<DocumentViewModel>();
-
-            foreach (string nomFichier in nomsFichiers)
-            {
-                documents.Add(new DocumentViewModel
+            var documents = await _context.Documents
+                .Where(d => d.IdUtilisateur == idUtilisateur)
+                .Select(d => new DocumentViewModel
                 {
-                    NomFichier = nomFichier
-                });
-            }
+                    Type = d.Type,
+                    Chemin = d.Chemin
+                })
+                .ToListAsync();
 
             return View(documents);
         }
+
 
 
 
@@ -61,12 +64,16 @@ namespace ModernRecrut.MVC.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Candidat,Admin")]
-        public IActionResult Ajouter(DocumentUploadViewModel model)
+        public async Task<IActionResult> Ajouter(DocumentUploadViewModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
-            }
+
+            var idUtilisateur =
+                User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(idUtilisateur))
+                return Unauthorized();
 
             string extension = Path.GetExtension(model.Document.FileName)
                                    .ToLowerInvariant();
@@ -85,10 +92,29 @@ namespace ModernRecrut.MVC.Controllers
 
             // L'envoi vers Documents.API sera ajouté ensuite.
 
-            return View(model);
+            // Envoi du fichier à l'API
+            var chemin = await _documentsService.EnregistrerDocument(
+                idUtilisateur,
+                model);
+
+            // Enregistrement des informations dans la BD MVC
+            var document = new Document
+            {
+                Id = Guid.NewGuid(),
+                IdUtilisateur = idUtilisateur,
+                Type = model.TypeDocument,
+                Chemin = chemin
+            };
+
+            _context.Documents.Add(document);
+
+            await _context.SaveChangesAsync();
+
+            TempData["Message"] =
+                "Document enregistré avec succès.";
+
+            return RedirectToAction("Index");
+
         }
-
-
-
     }
 }

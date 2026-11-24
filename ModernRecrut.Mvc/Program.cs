@@ -58,7 +58,14 @@ builder.Services.AddHttpClient<IFavorisService, FavorisServiceProxy>(
             new Uri(builder.Configuration.GetValue<string>("UrlApiFavoris"));
     });
 
-builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>();
+builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>(
+    client =>
+    {
+        client.BaseAddress = 
+            new Uri(builder.Configuration.GetValue<string>("UrlApiDocument"));
+    });
+
+//builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>();
   
 
 

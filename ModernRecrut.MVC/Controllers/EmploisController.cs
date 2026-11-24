@@ -52,7 +52,14 @@ namespace ModernRecrut.MVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Intitule,DateDebutAffichage,DateFinAffichage,Description")] Emplois emplois)
         {
-            bool resultat = await _emploisService.Ajouter(emplois);
+            bool resultat = false;
+
+            if (!ModelState.IsValid)
+            {
+                return View(emplois);
+            }
+
+            await _emploisService.Ajouter(emplois);
 
 
             if (resultat)
@@ -91,7 +98,13 @@ namespace ModernRecrut.MVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit([Bind("Id,Intitule,DateDebutAffichage,DateFinAffichage,Description")] Emplois emplois,int id)
         {
-            bool resultat = await _emploisService.Modifier(emplois);
+            bool resultat = false;
+
+            if (!ModelState.IsValid)
+            {
+                return View(emplois);
+            }
+            await _emploisService.Modifier(emplois);
 
             if (resultat)
             {

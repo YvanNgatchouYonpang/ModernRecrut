@@ -6,6 +6,14 @@
 
 <h2>Mes documents</h2>
 
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+
 <p>
     <a asp-controller="Documents"
        asp-action="Ajouter"
@@ -14,16 +22,11 @@
     </a>
 </p>
 
-@if (Model == null || !Model.Any())
-{
-    <p>Aucun document disponible.</p>
-}
-else
+@if (Model.Any())
 {
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>Nom du fichier</th>
                 <th>Type de document</th>
                 <th>Action</th>
             </tr>
@@ -33,13 +36,12 @@ else
             @foreach (var document in Model)
             {
                 <tr>
-                    <td>@document.NomFichier</td>
-                    <td>@document.TypeDocument</td>
+                    <td>@document.Type</td>
+
                     <td>
-                        <a href="@document.UrlDocument"
+                        <a href="@document.Chemin"
                            target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-info">
+                           rel="noopener noreferrer">
                             Consulter / Télécharger
                         </a>
                     </td>
@@ -48,3 +50,8 @@ else
         </tbody>
     </table>
 }
+else
+{
+    <p>Vous n'avez pas encore ajouté de documents.</p>
+}
+

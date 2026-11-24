@@ -38,7 +38,7 @@ namespace ModernRecrut.Documents.API.Controllers
         /// <response code="500">Oops! le service est indisponible pour le moment</response>
         // GET api/<DocumentsController>/5
         [HttpGet("{idUtilisateur}")]
-        public IActionResult ObternirDocuments(int idUtilisateur)
+        public IActionResult ObternirDocuments(string idUtilisateur)
         {
             List<string> documents = _documentService.ObtenirDocmuments(idUtilisateur);
             _logger.LogInformation("Consultation de la liste des document de l'utilisateur avec l'ID : {idUtilisateur}",idUtilisateur);

@@ -18,6 +18,8 @@ builder.Logging.AddConsole();
 
 builder.Logging.AddEventLog();
 
+
+
 // Add services to the container.
 builder.Services.AddScoped<IDocumentService, DocumentService>();
 
@@ -65,8 +67,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseStaticFiles();
+
 app.UseAuthorization();
 
+
 app.MapControllers();
+
 
 app.Run();

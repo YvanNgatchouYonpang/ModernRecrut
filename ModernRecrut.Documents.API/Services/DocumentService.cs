@@ -46,7 +46,7 @@ namespace ModernRecrut.Documents.API.Services
         }
 
         //obtenir la liste des documents
-        public List<string> ObtenirDocmuments(int idUtilisateur)
+        public List<string> ObtenirDocmuments(string idUtilisateur)
         {
             //chemin du dossier document
             string documentPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "documents");

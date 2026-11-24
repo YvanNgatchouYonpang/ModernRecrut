@@ -1,7 +1,11 @@
-﻿namespace ModernRecrut.MVC.Interfaces
+﻿using ModernRecrut.MVC.Models;
+using ModernRecrut.MVC.ViewModels;
+
+namespace ModernRecrut.MVC.Interfaces
 {
     public interface IDocumentsService
     {
-        Task<List<string>> ObtenirDocumentsAsync(string userId);
+        Task<string> EnregistrerDocument(string idUtilisateur, DocumentUploadViewModel documents);
+        Task<List<string>> ObtenirDocumentsAsync(string idUtilisateur);
     }
 }

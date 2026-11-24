@@ -5,6 +5,6 @@ namespace ModernRecrut.Documents.API.Interfaces
     {
         Task<string> EnregistrerDocument(Document documents);
 
-        List<string> ObtenirDocmuments(int idUtilisateur);
+        List<string> ObtenirDocmuments(string idUtilisateur);
     }
 }

@@ -5,16 +5,40 @@
 }
 
 <h2>Ajouter un document</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
 
-<form asp-controller="Documents"
-      asp-action="Ajouter"
+<form asp-action="Ajouter"
+      asp-controller="Documents"
       method="post"
       enctype="multipart/form-data">
 
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
     <div class="mb-3">
-        <label asp-for="Document" class="form-label">
-            Sélectionner un document
-        </label>
+        <label asp-for="TypeDocument"
+               class="form-label">Type de document</label>
+
+        <select asp-for="TypeDocument" class="form-select">
+            <option value="">-- Sélectionner --</option>
+            <option value="CV">CV</option>
+            <option value="Lettre de motivation">Lettre de motivation</option>
+            <option value="Diplôme">Diplôme</option>
+            <option value="Certificat">Certificat</option>
+            <option value="Autre">Autre</option>
+        </select>
+
+        <span asp-validation-for="TypeDocument"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Document"
+               class="form-label">Fichier</label>
 
         <input asp-for="Document"
                type="file"
@@ -25,28 +49,13 @@
               class="text-danger"></span>
     </div>
 
-    <div class="mb-3">
-        <label asp-for="TypeDocument" class="form-label">
-            Type de document
-        </label>
-
-        <select asp-for="TypeDocument" class="form-select">
-            <option value="">-- Sélectionner un type --</option>
-            <option value="CV">CV</option>
-            <option value="Lettre de motivation">Lettre de motivation</option>
-            <option value="Diplômes">Diplômes</option>
-        </select>
-
-        <span asp-validation-for="TypeDocument"
-              class="text-danger"></span>
-    </div>
-
     <button type="submit" class="btn btn-primary">
         Enregistrer
     </button>
-
 </form>
-
+    </div>
+</div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
+
