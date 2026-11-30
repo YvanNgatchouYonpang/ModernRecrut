@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 using ModernRecrut.MVC.Data;
 using ModernRecrut.MVC.Interfaces;
 using ModernRecrut.MVC.Models;
-using ModernRecrut.MVC.Services;
 using ModernRecrut.MVC.ViewModels;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace ModernRecrut.MVC.Controllers
 {
@@ -14,14 +14,21 @@ namespace ModernRecrut.MVC.Controllers
     {
 
         private readonly IDocumentsService _documentsService;
+       
         private readonly ApplicationDbContext _context;
+        private readonly ILogger<EmploisController> _logger;
+        private readonly UserManager<Data.ApplicationUser> _userManager;
 
         public DocumentsController(
             IDocumentsService documentsService,
-            ApplicationDbContext context)
+            ApplicationDbContext context,
+            ILogger<EmploisController> logger,
+            UserManager<Data.ApplicationUser> userManager)
         {
             _documentsService = documentsService;
             _context = context;
+            _logger = logger;
+            _userManager = userManager;
         }
 
 
@@ -32,6 +39,7 @@ namespace ModernRecrut.MVC.Controllers
         {
             var idUtilisateur =
                 User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var utilisateur = await _userManager.FindByIdAsync(idUtilisateur);
 
             if (string.IsNullOrEmpty(idUtilisateur))
                 return Unauthorized();
@@ -44,6 +52,11 @@ namespace ModernRecrut.MVC.Controllers
                     Chemin = d.Chemin
                 })
                 .ToListAsync();
+
+                _logger.LogInformation(
+                   "Consultation des documents par {nom} {prenom}", utilisateur.Nom, utilisateur.Prenom
+
+               );
 
             return View(documents);
         }
@@ -71,6 +84,8 @@ namespace ModernRecrut.MVC.Controllers
 
             var idUtilisateur =
                 User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var utilisateur = await _userManager.FindByIdAsync(idUtilisateur);
 
             if (string.IsNullOrEmpty(idUtilisateur))
                 return Unauthorized();
@@ -109,6 +124,12 @@ namespace ModernRecrut.MVC.Controllers
             _context.Documents.Add(document);
 
             await _context.SaveChangesAsync();
+
+            //journalisation
+            _logger.LogInformation(
+                 "Ajout d'un document de type {type} par {nom} {prenom}", model.TypeDocument, utilisateur.Nom, utilisateur.Prenom
+
+             );
 
             TempData["Message"] =
                 "Document enregistré avec succès.";

@@ -10,6 +10,7 @@ namespace ModernRecrut.MVC.Controllers
     {
 
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly ILogger<EmploisController> _logger;
 
         private readonly UserManager<ModernRecrut.MVC.Data.ApplicationUser> _userManager;
 
@@ -26,7 +27,10 @@ namespace ModernRecrut.MVC.Controllers
         public IActionResult Index()
         {
             var roles = _roleManager.Roles.ToList();
+            _logger.LogInformation(
+                   "Consultation des roles par {user}", _userManager.GetUserName(User)
 
+               );
             return View(roles);
         }
 
@@ -64,6 +68,10 @@ namespace ModernRecrut.MVC.Controllers
 
             if (resultat.Succeeded)
             {
+                _logger.LogInformation(
+                   "Creation d'un role par {user}", _userManager.GetUserName(User)
+
+               );
                 return RedirectToAction(nameof(Index));
             }
 
@@ -170,6 +178,10 @@ namespace ModernRecrut.MVC.Controllers
 
             if (resultat.Succeeded)
             {
+                _logger.LogInformation(
+                   "Attribution d'un role a {nom} {prenom} par {admin}", utilisateur.Nom, utilisateur.Prenom, _userManager.GetUserName(User)
+
+               );
                 TempData["SuccessMessage"] = "Le rôle a été attribué avec succès.";
                 return RedirectToAction(nameof(Index));
             }

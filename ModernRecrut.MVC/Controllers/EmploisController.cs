@@ -29,6 +29,10 @@ namespace ModernRecrut.MVC.Controllers
             if (!string.IsNullOrEmpty(searchString))
             {
                 emplois = emplois.Where(e => e.Intitule.ToLower().Contains(searchString.ToLower()));
+                _logger.LogInformation(
+                    "Filtrage de la liste des emplois."
+                    
+                );
             }
             return View(emplois);
         }
