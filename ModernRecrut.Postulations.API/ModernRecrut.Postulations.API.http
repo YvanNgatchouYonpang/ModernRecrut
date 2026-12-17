@@ -1,0 +1,6 @@
+@ModernRecrut.Postulations.API_HostAddress = http://localhost:5232
+
+GET {{ModernRecrut.Postulations.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
