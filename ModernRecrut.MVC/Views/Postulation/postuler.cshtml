@@ -1,0 +1,72 @@
+﻿@model ModernRecrut.MVC.Models.Postulation
+
+@{
+    ViewData["Title"] = "Postuler";
+}
+
+<h1>Postuler à une offre d'emploi</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Postuler" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <input type="hidden" asp-for="IdCandidat" />
+
+            <input type="hidden" asp-for="OffreDEmploiID" />
+
+            <div class="form-group mb-3">
+                <label asp-for="PretentionSalariale"
+                       class="control-label">
+                    Prétention salariale
+                </label>
+
+                <input asp-for="PretentionSalariale"
+                       class="form-control" />
+
+                <span asp-validation-for="PretentionSalariale"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DateDisponibilite"
+                       class="control-label">
+                    Date de disponibilité
+                </label>
+
+                <input asp-for="DateDisponibilite"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="DateDisponibilite"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit"
+                       value="Postuler"
+                       class="btn btn-primary" />
+
+                <a asp-controller="Emplois"
+                   asp-action="Details"
+                   asp-route-id="@Model.OffreDEmploiID"
+                   class="btn btn-secondary">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

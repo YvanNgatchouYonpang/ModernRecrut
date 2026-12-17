@@ -1,0 +1,46 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ModernRecrut.MVC.Data
+
+
+@inject SignInManager<ModernRecrut.MVC.Data.ApplicationUser> SignInManager
+@inject UserManager<ModernRecrut.MVC.Data.ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <span class="nav-link text-dark">
+                Bonjour @UserManager.GetUserName(User) !
+            </span>
+        </li>
+
+        <li class="nav-item">
+            <form asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  method="post">
+                <button type="submit"
+                        class="nav-link btn btn-link text-dark">
+                    Déconnexion
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Inscription
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-dark"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                Connexion
+            </a>
+        </li>
+    }
+</ul>

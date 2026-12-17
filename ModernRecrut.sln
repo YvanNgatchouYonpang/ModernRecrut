@@ -7,13 +7,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Emplois.API", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Favoris.API", "ModernRecrut.Favoris.API\ModernRecrut.Favoris.API.csproj", "{8B8F6141-13A6-4B6A-AD5C-0F95AA26540D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.MVC", "ModernRecrut.MVC\ModernRecrut.MVC.csproj", "{74DD10E7-950B-49C1-BA01-9CA3114D8781}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Documents.API", "ModernRecrut.Documents.API\ModernRecrut.Documents.API.csproj", "{4B868BE2-1B3C-4309-8D3E-4FE2DA0DD231}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Postulations.API", "ModernRecrut.Postulations.API\ModernRecrut.Postulations.API.csproj", "{C30636B6-17F2-4E6E-B6D2-121C93D75A2E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Postulations.UnitTests", "ModernRecrut.Postulations.Tests\ModernRecrut.Postulations.UnitTests.csproj", "{A329B338-A6EB-4D7F-9E6D-CD2CBF67EC85}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Mvc", "ModernRecrut.MVC\ModernRecrut.Mvc.csproj", "{00328A74-FC7F-7EEE-98C7-EEE2A3D53AF3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.MVC.UnitTests", "ModernRecrut.MVC.UnitTests\ModernRecrut.MVC.UnitTests.csproj", "{1DAD66E4-5EDA-EB9D-9BF7-EF0E13F55EEB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +31,6 @@ Global
 		{8B8F6141-13A6-4B6A-AD5C-0F95AA26540D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8B8F6141-13A6-4B6A-AD5C-0F95AA26540D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8B8F6141-13A6-4B6A-AD5C-0F95AA26540D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{74DD10E7-950B-49C1-BA01-9CA3114D8781}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{74DD10E7-950B-49C1-BA01-9CA3114D8781}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{74DD10E7-950B-49C1-BA01-9CA3114D8781}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{74DD10E7-950B-49C1-BA01-9CA3114D8781}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4B868BE2-1B3C-4309-8D3E-4FE2DA0DD231}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4B868BE2-1B3C-4309-8D3E-4FE2DA0DD231}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B868BE2-1B3C-4309-8D3E-4FE2DA0DD231}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -45,6 +43,14 @@ Global
 		{A329B338-A6EB-4D7F-9E6D-CD2CBF67EC85}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A329B338-A6EB-4D7F-9E6D-CD2CBF67EC85}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A329B338-A6EB-4D7F-9E6D-CD2CBF67EC85}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00328A74-FC7F-7EEE-98C7-EEE2A3D53AF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00328A74-FC7F-7EEE-98C7-EEE2A3D53AF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00328A74-FC7F-7EEE-98C7-EEE2A3D53AF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00328A74-FC7F-7EEE-98C7-EEE2A3D53AF3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DAD66E4-5EDA-EB9D-9BF7-EF0E13F55EEB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DAD66E4-5EDA-EB9D-9BF7-EF0E13F55EEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DAD66E4-5EDA-EB9D-9BF7-EF0E13F55EEB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DAD66E4-5EDA-EB9D-9BF7-EF0E13F55EEB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
