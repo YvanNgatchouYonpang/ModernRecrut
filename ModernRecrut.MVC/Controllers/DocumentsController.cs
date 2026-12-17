@@ -112,6 +112,17 @@ namespace ModernRecrut.MVC.Controllers
                 idUtilisateur,
                 model);
 
+
+            if (string.IsNullOrEmpty(chemin))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Le document n'a pas pu être enregistré.");
+
+                return View(model);
+            }
+
+
             // Enregistrement des informations dans la BD MVC
             var document = new Document
             {

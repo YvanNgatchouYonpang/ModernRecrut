@@ -34,6 +34,15 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Documents" asp-action="Index">Mes Documents</a>
                         </li>
 
+
+                        @if (User.IsInRole("Candidat") || User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Postulation" asp-action="Index">Mes postulations</a>
+                            </li>
+                        }
+
+
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>

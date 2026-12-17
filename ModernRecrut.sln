@@ -13,7 +13,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Documents.API"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Postulations.API", "ModernRecrut.Postulations.API\ModernRecrut.Postulations.API.csproj", "{C30636B6-17F2-4E6E-B6D2-121C93D75A2E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Postulations.Tests", "ModernRecrut.Postulations.Tests\ModernRecrut.Postulations.Tests.csproj", "{A329B338-A6EB-4D7F-9E6D-CD2CBF67EC85}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModernRecrut.Postulations.UnitTests", "ModernRecrut.Postulations.Tests\ModernRecrut.Postulations.UnitTests.csproj", "{A329B338-A6EB-4D7F-9E6D-CD2CBF67EC85}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

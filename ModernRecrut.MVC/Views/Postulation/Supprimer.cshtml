@@ -1,0 +1,49 @@
+﻿@model ModernRecrut.MVC.Models.Postulation
+
+@{
+    ViewData["Title"] = "Supprimer une postulation";
+}
+
+<h1>Supprimer une postulation</h1>
+
+<hr />
+
+<h4>Es-tu sûr de vouloir supprimer cette postulation ?</h4>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-4">
+            Identifiant de l'offre
+        </dt>
+        <dd class="col-sm-8">
+            @Model.OffreDEmploiID
+        </dd>
+
+        <dt class="col-sm-4">
+            Prétention salariale
+        </dt>
+        <dd class="col-sm-8">
+            @Model.PretentionSalariale.ToString("N2") $
+        </dd>
+
+        <dt class="col-sm-4">
+            Date de disponibilité
+        </dt>
+        <dd class="col-sm-8">
+            @Model.DateDisponibilite.ToString("dd/MM/yyyy")
+        </dd>
+    </dl>
+
+    <form asp-action="Supprimer" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <input type="submit"
+               value="Confirmer la suppression"
+               class="btn btn-danger" />
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Annuler
+        </a>
+    </form>
+</div>

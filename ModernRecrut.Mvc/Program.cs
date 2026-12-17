@@ -65,8 +65,14 @@ builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>(
             new Uri(builder.Configuration.GetValue<string>("UrlApiDocument"));
     });
 
-//builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>();
-  
+builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>();
+
+
+builder.Services.AddHttpClient<IPostulationService, PostulationServiceProxy>();
+
+
+builder.Services.AddScoped<IConsultationDocumentsService, ConsultationDocumentsService>();
+
 
 
 var app = builder.Build();
