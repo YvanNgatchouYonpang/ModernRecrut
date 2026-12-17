@@ -1,4 +1,6 @@
-﻿namespace ModernRecrut.Postulations.API.Models
+﻿using System.Text.Json.Serialization;
+
+namespace ModernRecrut.Postulations.API.Models
 {
     public class Note
     {
@@ -10,6 +12,7 @@
 
         public string PostulationID { get; set; } = string.Empty;
 
+        [JsonIgnore]
         public Postulation? Postulation { get; set; }
     }
 }

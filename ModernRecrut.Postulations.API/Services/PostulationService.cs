@@ -18,34 +18,36 @@ namespace ModernRecrut.Postulations.API.Services
                 _evaluationService = evaluationService;
             }
 
-            public async Task<IEnumerable<Postulation>> ObtenirToutes()
+            public async Task<IEnumerable<Postulation>> ObtenirTousAsync()
             {
                 return await _context.Postulations
                     .Include(p => p.Note)
                     .ToListAsync();
             }
 
-            public async Task<Postulation?> ObtenirSelonId(string id)
+            public async Task<Postulation?> ObtenirSelonIdAsync(string id)
             {
                 return await _context.Postulations
                     .Include(p => p.Note)
                     .FirstOrDefaultAsync(p => p.ID == id);
             }
 
-            public async Task<Postulation> Ajouter(Postulation postulation)
-            {
-                postulation.Note = _evaluationService.GenererEvaluation(
-                    postulation.PretentionSalariale
-                );
+        public async Task<Postulation> AjouterAsync(Postulation postulation)
+        {
+           
+            postulation.Note = _evaluationService.GenererEvaluation(
+                postulation.PretentionSalariale
+            );
 
-                _context.Postulations.Add(postulation);
+            _context.Postulations.Add(postulation);
 
-                await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
-                return postulation;
-            }
+            return postulation;
+           
+        }
 
-            public async Task<bool> Modifier(string id, Postulation postulation)
+        public async Task<bool> ModifierAsync(string id, Postulation postulation)
             {
                 var existante = await _context.Postulations
                     .FirstOrDefaultAsync(p => p.ID == id);
@@ -63,7 +65,7 @@ namespace ModernRecrut.Postulations.API.Services
                 return true;
             }
 
-            public async Task<bool> Supprimer(string id)
+            public async Task<bool> SupprimerAsync(string id)
             {
                 var postulation = await _context.Postulations
                     .FirstOrDefaultAsync(p => p.ID == id);

@@ -4,14 +4,14 @@ namespace ModernRecrut.Postulations.API.Interfaces
 {
     public interface IPostulationService
     {
-        Task<IEnumerable<Postulation>> ObtenirToutes();
+        Task<IEnumerable<Postulation>> ObtenirTousAsync();
 
-        Task<Postulation?> ObtenirSelonId(string id);
+        Task<Postulation?> ObtenirSelonIdAsync(string id);
 
-        Task<Postulation> Ajouter(Postulation postulation);
+        Task<Postulation> AjouterAsync(Postulation postulation);
 
-        Task<bool> Modifier(string id, Postulation postulation);
+        Task<bool> ModifierAsync(string id, Postulation postulation);
 
-        Task<bool> Supprimer(string id);
+        Task<bool> SupprimerAsync(string id);
     }
 }
