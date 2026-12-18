@@ -56,7 +56,7 @@ namespace ModernRecrut.MVC.Controllers
             var postulation = new Postulation
             {
                 IdCandidat = idCandidat,
-                OffreDEmploiID = id
+                OffreEmploiID = id
             };
 
             return View(postulation);
@@ -127,7 +127,7 @@ namespace ModernRecrut.MVC.Controllers
             // Vérification de l'existence de l'offre d'emploi
             var emplois = await _emploisService.ObtenirTout();
 
-            if (!emplois.Any(e => e.Id == postulation.OffreDEmploiID))
+            if (!emplois.Any(e => e.Id == postulation.OffreEmploiID))
             {
                 ModelState.AddModelError(
                     string.Empty,
@@ -228,11 +228,11 @@ namespace ModernRecrut.MVC.Controllers
             // Conservation des informations originales
             postulation.Id = postulationExistante.Id;
             postulation.IdCandidat = postulationExistante.IdCandidat;
-            postulation.OffreDEmploiID = postulationExistante.OffreDEmploiID;
+            postulation.OffreEmploiID = postulationExistante.OffreEmploiID;
 
             ModelState.Remove(nameof(Postulation.Id));
             ModelState.Remove(nameof(Postulation.IdCandidat));
-            ModelState.Remove(nameof(Postulation.OffreDEmploiID));
+            ModelState.Remove(nameof(Postulation.OffreEmploiID));
 
             // Vérification du CV
             if (!await _consultationDocumentsService

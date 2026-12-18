@@ -6,7 +6,7 @@
 
         public string IdCandidat { get; set; } = string.Empty;
 
-        public int OffreDEmploiID { get; set; }
+        public int OffreEmploiID { get; set; }
 
         public decimal PretentionSalariale { get; set; }
 

@@ -85,7 +85,7 @@ namespace ModernRecrut.MVC.UnitTests
             var postulation = _fixture.Create<Postulation>();
 
             postulation.IdCandidat = _idCandidat;
-            postulation.OffreDEmploiID = 1;
+            postulation.OffreEmploiID = 1;
             postulation.PretentionSalariale = 60000;
             postulation.DateDisponibilite = DateTime.Today.AddDays(15);
 
@@ -781,7 +781,7 @@ namespace ModernRecrut.MVC.UnitTests
             ConfigurerPostulationExistante(postulationExistante);
 
             postulation.IdCandidat = "autre-candidat";
-            postulation.OffreDEmploiID = 99;
+            postulation.OffreEmploiID = 99;
             postulation.PretentionSalariale = 75000;
 
             _postulationServiceMock
@@ -800,8 +800,8 @@ namespace ModernRecrut.MVC.UnitTests
 
             postulation.IdCandidat.Should().Be(_idCandidat);
 
-            postulation.OffreDEmploiID.Should().Be(
-                postulationExistante.OffreDEmploiID);
+            postulation.OffreEmploiID.Should().Be(
+                postulationExistante.OffreEmploiID);
 
             postulation.PretentionSalariale.Should().Be(75000);
 

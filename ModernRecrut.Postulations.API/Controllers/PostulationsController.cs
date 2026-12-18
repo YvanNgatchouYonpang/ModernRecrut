@@ -87,6 +87,7 @@ namespace ModernRecrut.Postulations.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Ajouter([FromBody] Postulation postulation)
         {
+
             var resultat = await _postulationService.AjouterAsync(postulation);
 
             return CreatedAtAction(

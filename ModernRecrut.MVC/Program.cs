@@ -65,6 +65,14 @@ builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>(
             new Uri(builder.Configuration.GetValue<string>("UrlApiDocument"));
     });
 
+builder.Services.AddHttpClient<IPostulationService, PostulationServiceProxy>(
+    client =>
+    {
+        client.BaseAddress = new Uri(
+            builder.Configuration.GetValue<string>("UrlApiPostulations")!
+        );
+    });
+
 builder.Services.AddHttpClient<IDocumentsService, DocumentsServiceProxy>();
 
 
